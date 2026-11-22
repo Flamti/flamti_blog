@@ -614,6 +614,8 @@ class MainWindow(QMainWindow):
             be.setFont(bf)
             be.textChanged.connect(lambda l=l: self.on_body_changed(l))
             be.media.connect(lambda payload, l=l: self.handle_media(payload, l))
+            be.remote_images.connect(lambda urls, l=l: QTimer.singleShot(
+                0, lambda: self.handle_media(("remote", urls), l)))
             be.image_requested.connect(lambda l=l: self.add_files_dialog(l))
             fb = FormatBar(be)
             self.fmt_bars[l] = fb

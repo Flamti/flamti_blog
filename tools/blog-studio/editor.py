@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QFormLayout, QLabel, Q
                                QPlainTextEdit, QToolBar, QToolButton, QVBoxLayout)
 
 import core
+from html_md import html_to_markdown
 
 URL_RE = re.compile(r"^(?:https?://|mailto:|www\.)\S+$|^[\w.-]+\.[a-z]{2,}(?:/\S*)?$", re.I)
 MD_LINK_RE = re.compile(r"^\[([^\]]*)\]\(\s*<?([^)>]*)>?\s*\)$")
@@ -142,10 +143,24 @@ class MarkdownHighlighter(QSyntaxHighlighter):
 class MarkdownEdit(QPlainTextEdit):
     """QPlainTextEdit с командами форматирования Markdown (жирный, ссылки, списки…)."""
     image_requested = Signal()
+    remote_images = Signal(list)  # картинки из вставленного HTML (Notion и т. п.) — скачать и сжать
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.highlighter = MarkdownHighlighter(self.document(), self.palette())
+        plain = QAction("Вставить без форматирования", self)
+        plain.setShortcut(QKeySequence("Ctrl+Shift+V"))
+        plain.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
+        plain.triggered.connect(self.paste_plain)
+        self.addAction(plain)
+        self._plain_paste = False
+
+    def paste_plain(self):
+        self._plain_paste = True
+        try:
+            self.paste()
+        finally:
+            self._plain_paste = False
 
     def event(self, e):
         # QPlainTextEdit сам забирает некоторые сочетания (Ctrl+K = удалить до конца строки) — наши важнее
@@ -353,6 +368,19 @@ class MarkdownEdit(QPlainTextEdit):
             if URL_RE.match(url) and "\n" not in url and PS not in sel and not URL_RE.match(sel.strip()):
                 c.insertText(f"[{sel}]({md_url(normalize_url(url))})")
                 self.setTextCursor(c)
+                return
+        # форматированный текст (Notion, Google Docs, сайты) → Markdown; Ctrl+Shift+V — как есть
+        if md.hasHtml() and not self._plain_paste:
+            try:
+                res = html_to_markdown(md.html())
+            except Exception:  # noqa: BLE001 — на кривом HTML просто вставляем текст
+                res = None
+            if res and res[0].strip():
+                text, images = res
+                c.insertText(text)
+                self.setTextCursor(c)
+                if images:
+                    self.remote_images.emit(images)
                 return
         super().insertFromMimeData(md)
 
