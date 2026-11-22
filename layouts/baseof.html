@@ -1,0 +1,39 @@
+{{- if lt hugo.Version "0.158.0" }}
+{{- errorf "=> hugo v0.158.0 or greater is required for hugo-PaperMod to build " }}
+{{- end -}}
+
+<!DOCTYPE html>
+{{- $theme := site.Params.defaultTheme | default "auto" }}
+{{- if eq $theme "dark" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="dark">
+{{- else if eq $theme "light" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="light">
+{{- else }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="auto">
+{{- end }}
+
+<head>
+    {{- partial "head.html" . }}
+</head>
+
+{{- /* Классы body: list — серый фон темы; w-note / w-article / w-home — ширина колонки (assets/css/extended/kinds.css) */}}
+{{- $classes := slice }}
+{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`) (eq .Layout `kinds`)) }}
+{{- $classes = $classes | append "list" }}
+{{- end }}
+{{- if .IsHome }}
+{{- $classes = $classes | append "w-home" }}
+{{- else if eq .Layout `kinds` }}
+{{- $classes = $classes | append (cond (eq .Params.listKind "note") "w-note" "w-article") }}
+{{- else if and (eq .Kind `page`) (eq .Section `posts`) }}
+{{- $classes = $classes | append (cond (eq .Params.kind "note") "w-note" "w-article") }}
+{{- end }}
+<body{{ with $classes }} class="{{ delimit . " " }}"{{ end }} id="top">
+    {{ partialCached "header.html" . .Page -}}
+    <main class="main">
+        {{- block "main" . }}{{ end }}
+    </main>
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{{- /* Страницы «Статьи» и «Заметки» (content/articles.*.md, content/notes.*.md, параметр listKind) */}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- if eq .Params.listKind "note" }}
+  {{- range where $posts "Params.kind" "note" }}
+  {{- partial "note_entry.html" . }}
+  {{- end }}
+{{- else }}
+<div class="article-grid">
+  {{- range where $posts "Params.kind" "!=" "note" }}
+  {{- partial "article_card.html" . }}
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}

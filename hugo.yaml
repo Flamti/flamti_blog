@@ -50,6 +50,14 @@ languages:
     title: "Блог Flamti"
     menu:
       main:
+        - identifier: articles
+          name: Статьи
+          url: /ru/articles/
+          weight: 1
+        - identifier: notes
+          name: Заметки
+          url: /ru/notes/
+          weight: 2
         - identifier: archives
           name: Архив
           url: /ru/archives/
@@ -70,6 +78,14 @@ languages:
     title: "Flamti's Blog"
     menu:
       main:
+        - identifier: articles
+          name: Articles
+          url: /en/articles/
+          weight: 1
+        - identifier: notes
+          name: Notes
+          url: /en/notes/
+          weight: 2
         - identifier: archives
           name: Archive
           url: /en/archives/
@@ -90,6 +106,14 @@ languages:
     title: "Blog de Flamti"
     menu:
       main:
+        - identifier: articles
+          name: Artículos
+          url: /es/articles/
+          weight: 1
+        - identifier: notes
+          name: Notas
+          url: /es/notes/
+          weight: 2
         - identifier: archives
           name: Archivo
           url: /es/archives/

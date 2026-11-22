@@ -1,0 +1,36 @@
+{{- /* Главная: сверху сетка последних статей, ниже лента заметок (с пагинацией) */}}
+{{- define "main" }}
+{{- $posts := where (where site.RegularPages "Section" "posts") "Params.hiddenInHomeList" "!=" true }}
+{{- $articles := where $posts "Params.kind" "!=" "note" }}
+{{- $notes := where $posts "Params.kind" "note" }}
+{{- $paginator := .Paginate $notes }}
+{{- $articlesPage := site.GetPage "/articles" }}
+{{- $notesPage := site.GetPage "/notes" }}
+
+{{- if and $articles (eq $paginator.PageNumber 1) }}
+<section class="home-articles">
+  <div class="home-section-head">
+    <h2>{{ i18n "latest_articles" }}</h2>
+    {{- with $articlesPage }}<a href="{{ .RelPermalink }}">{{ i18n "all_articles" }} →</a>{{ end }}
+  </div>
+  <div class="article-grid">
+    {{- range first 3 $articles }}
+    {{- partial "article_card.html" . }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- if $notes }}
+<section class="home-notes">
+  <div class="home-section-head">
+    <h2>{{ i18n "notes" }}</h2>
+    {{- with $notesPage }}<a href="{{ .RelPermalink }}">{{ i18n "all_notes" }} →</a>{{ end }}
+  </div>
+  {{- range $paginator.Pages }}
+  {{- partial "note_entry.html" . }}
+  {{- end }}
+  {{- partial "pagination.html" $paginator }}
+</section>
+{{- end }}
+{{- end }}

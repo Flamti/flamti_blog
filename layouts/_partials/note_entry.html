@@ -1,0 +1,11 @@
+{{- /* Заметка в ленте: текст целиком, без перехода на отдельную страницу */}}
+<article class="note-entry">
+  <header class="note-entry-header">
+    <a class="note-entry-title" href="{{ .Permalink }}">{{ .Title }}</a>
+    {{- if .Draft }} <span class="note-entry-draft">draft</span>{{ end }}
+    <time datetime="{{ .Date | time.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
+  </header>
+  <div class="note-entry-content md-content">
+    {{ .Content }}
+  </div>
+</article>

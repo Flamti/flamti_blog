@@ -1,0 +1,141 @@
+/* Статьи и заметки: ширина колонок и вид карточек.
+   Классы w-* ставит layouts/baseof.html на <body>.
+   Проценты в padding считаются от ширины страницы. */
+
+:root {
+    --note-accent: #233021;
+}
+:root[data-theme="dark"] {
+    --note-accent: #7fa877;
+}
+
+/* Статья: поля по 10% ширины страницы с каждой стороны */
+.w-article .main,
+.w-home .main {
+    max-width: none;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+/* Заметка: текст занимает треть ширины страницы, по центру */
+.w-note .main {
+    max-width: none;
+    padding-left: 33.3333%;
+    padding-right: 33.3333%;
+}
+
+/* На главной контент уже 80% страницы; треть страницы = 41.667% от него */
+.home-notes {
+    width: 41.6667%;
+    margin: 0 auto;
+}
+
+/* Узкие экраны: треть ширины нечитаема, заметки во всю ширину */
+@media (max-width: 1100px) {
+    .w-note .main {
+        padding-left: var(--gap);
+        padding-right: var(--gap);
+        max-width: calc(var(--main-width) + var(--gap) * 2);
+    }
+    .home-notes {
+        width: 100%;
+        max-width: var(--main-width);
+    }
+}
+
+/* Обложка в статье: при широкой колонке не даём ей занять больше 70% высоты экрана */
+.w-article .post-single .entry-cover img {
+    width: auto;
+    max-height: 70vh;
+    margin: 0 auto;
+}
+
+/* ---------- Главная ---------- */
+.home-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: var(--gap) 0 16px;
+}
+.home-section-head h2 {
+    font-size: 22px;
+}
+.home-section-head a {
+    font-size: 14px;
+    color: var(--secondary);
+}
+.home-section-head a:hover {
+    color: var(--primary);
+}
+.home-notes {
+    margin-top: calc(var(--gap) * 2);
+}
+
+/* ---------- Сетка статей ---------- */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--gap);
+}
+.article-grid .article-card {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+.article-grid .article-card .entry-cover img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    width: 100%;
+}
+.article-grid .article-card .entry-footer {
+    margin-top: auto;
+}
+.article-card .entry-header h2 {
+    font-size: 20px;
+}
+.article-card .entry-content {
+    -webkit-line-clamp: 3;
+}
+
+/* ---------- Заметка в ленте ---------- */
+.note-entry {
+    position: relative;
+    margin-bottom: var(--gap);
+    padding: 14px 0 14px 18px;
+    border-left: 3px solid var(--note-accent);
+}
+.note-entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.note-entry-title {
+    font-weight: 600;
+    color: var(--primary);
+}
+.note-entry-title:hover {
+    text-decoration: underline;
+}
+.note-entry-header time {
+    color: var(--secondary);
+}
+.note-entry-draft {
+    font-size: 12px;
+    color: var(--secondary);
+    border: 1px solid var(--tertiary);
+    border-radius: 4px;
+    padding: 0 4px;
+}
+.note-entry-content {
+    font-size: 16px;
+}
+.note-entry-content p:last-child {
+    margin-bottom: 0;
+}
+.note-entry-content img {
+    border-radius: var(--radius);
+}

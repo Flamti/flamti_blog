@@ -2,6 +2,7 @@
 title: "Первый пост"
 date: 2026-11-15T21:00:00+05:00
 draft: false
+kind: note
 tags: ["блог", "hugo"]
 ---
 

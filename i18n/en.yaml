@@ -1,0 +1,8 @@
+- id: latest_articles
+  translation: "Latest articles"
+- id: all_articles
+  translation: "All articles"
+- id: notes
+  translation: "Notes"
+- id: all_notes
+  translation: "All notes"
